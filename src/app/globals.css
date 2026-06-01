@@ -1,26 +1,140 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0a0e0d;
+  --bg-elev: #0f1413;
+  --fg: #d4d4d8;
+  --fg-dim: #71717a;
+  --green: #4ade80;
+  --green-dim: #16a34a;
+  --amber: #fbbf24;
+  --blue: #60a5fa;
+  --red: #f87171;
+  --magenta: #c084fc;
+  --border: #1f2a28;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #fafaf9;
+  --bg-elev: #ffffff;
+  --fg: #18181b;
+  --fg-dim: #52525b;
+  --green: #15803d;
+  --green-dim: #166534;
+  --amber: #b45309;
+  --blue: #2563eb;
+  --red: #dc2626;
+  --magenta: #7c3aed;
+  --border: #e4e4e7;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-fg: var(--fg);
+  --color-fg-dim: var(--fg-dim);
+  --color-term-green: var(--green);
+  --color-term-green-dim: var(--green-dim);
+  --color-term-amber: var(--amber);
+  --color-term-blue: var(--blue);
+  --color-term-red: var(--red);
+  --color-term-magenta: var(--magenta);
+  --color-term-border: var(--border);
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 80% 0%, rgba(74, 222, 128, 0.10), transparent 70%),
+    radial-gradient(50% 60% at 0% 30%, rgba(96, 165, 250, 0.06), transparent 70%);
+}
+
+html[data-theme="light"] .hero-glow {
+  background:
+    radial-gradient(60% 50% at 80% 0%, rgba(21, 128, 61, 0.08), transparent 70%),
+    radial-gradient(50% 60% at 0% 30%, rgba(37, 99, 235, 0.05), transparent 70%);
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  background: var(--green);
+  vertical-align: -0.15em;
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.glow-green {
+  text-shadow: 0 0 6px rgba(74, 222, 128, 0.35);
+}
+
+::selection {
+  background: var(--green);
+  color: var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--green-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .caret {
+    animation: none;
+  }
+  .hero-glow {
+    background: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.term-link {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-color: rgba(96, 165, 250, 0.4);
+  text-underline-offset: 3px;
+  transition: color 200ms, text-decoration-color 200ms;
+}
+.term-link:hover {
+  color: var(--green);
+  text-decoration-color: var(--green);
 }
